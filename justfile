@@ -9,8 +9,12 @@ build-release:
 run *ARGS:
     cargo run --bin lsc -- {{ARGS}}
 
+# ~/.shell's test-progress shows the run live and keeps it (~/.local/state/test-progress);
+# without it, the plain runner
+tp := if path_exists(env_var("HOME") / ".shell/scripts/test-progress") == "true" { env_var("HOME") / ".shell/scripts/test-progress run --" } else { "" }
+
 test:
-    cargo test --all-features
+    {{ tp }} cargo test --all-features
 
 test-one TEST:
     cargo test {{TEST}} -- --nocapture
